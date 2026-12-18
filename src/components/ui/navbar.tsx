@@ -1,25 +1,46 @@
-import Button from "@/components/ui/button"
-import { useRef } from "react"
+import Button from "@/components/ui/button/button"
 
-const currentLocation = ['Hero', 'Pricing', 'FAQ', 'Assessment']
-export function PageNavigation() {
-    const sectionRef = useRef<HTMLDivElement>(null);
+const links = [
+    { section: "Hero", id: "home", label: "Home" },
+    { section: "Assessment", id: "quiz", label: "Quiz" },
+    { section: "Pricing", id: "pricing", label: "Pricing" },
+    { section: "FAQ", id: "faq", label: "FAQs" },
+] as const;
 
-    const scrollToSection = () => {
-        sectionRef.current?.scrollIntoView({ behavior: "smooth"});
-    };
+type Section = (typeof links)[number]["section"];
+
+interface NavbarProps {
+    current?: Section;
 }
-export default function Navbar(current) {
+
+export default function Navbar({ current }: NavbarProps) {
+    const scrollToSection = (id: string) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    };
+
     return (
-        <div className={"bg-blue-100 max-w-1100 margin-3 px-3 py-3 sticky top-0 flex items-center justify-between"}>
-            <h1 className={"font-bold"}>Equis Consulting</h1>
-            <div className={"flex justify-between items-center min-w-2/5"}>
-                <a href="#home">Home</a>
-                <a href="#quiz">Quiz</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#faq">FAQ's</a>
+        <nav className="sticky top-0 z-50 flex items-center justify-between bg-slate-100/80 px-4 py-3 text-2xl backdrop-blur-xs">
+            <h1 className="font-bold">Equis Consulting</h1>
+
+            <div className="hidden min-w-[40%] items-center justify-between gap-4 md:flex">
+                {links.map(({ section, id, label }) => (
+                    <a
+                        key={id}
+                        href={`#${id}`}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            scrollToSection(id);
+                        }}
+                        className={current === section ? "font-semibold text-blue-600" : ""}
+                    >
+                        {label}
+                    </a>
+                ))}
             </div>
-            <a className={"font-bold"} href="#contact">Contact</a>
-        </div>
-    )
+
+            <Button asChild variant="ghost" className="font-bold">
+                <a href="#contact">Contact</a>
+            </Button>
+        </nav>
+    );
 }

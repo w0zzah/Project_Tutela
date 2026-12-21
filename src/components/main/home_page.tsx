@@ -1,6 +1,6 @@
 import Navbar from "@/components/ui/navbar";
 import Hero from "@/components/structure/hero";
-import PricingGrid from "@/components/structure/pricing-grid";
+import PricingGrid from "@/components/structure/pricing_grid";
 import { SECTION } from "@/lib/sections";
 
 export default function Homepage() {

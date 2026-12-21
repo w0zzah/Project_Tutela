@@ -1,33 +1,48 @@
-"use client";
-import {useEffect, useState} from "react";
-// import {consultant} from "@/types/usermode";
 import Navbar from "@/components/ui/navbar";
 import Hero from "@/components/structure/hero";
-import Button from "@/components/ui/button";
-import BasicGrid from "@/components/structure/grid";
-
+import PricingGrid from "@/components/structure/pricing-grid";
+import { SECTION } from "@/lib/sections";
 
 export default function Homepage() {
-
-    // User State
-    const [mode, setMode] = useState<mode | null>(null)
-    const x = 0;
-
     return (
-    <div className={"bg-gray-100 min-h-screen"}>
-        <Navbar />
-        <div className={"max-w-6xl mx-auto px-4 flex flex-col gap-12"}>
-        <section id={"home"}>
-            <BasicGrid />
-            <Hero />
-        </section>
-        <section id={"quiz"}>
-            <h1>Hello World</h1>
-        </section>
-        <section id={"pricing"}>
-        </section>
-        <section id={"faqs"}></section>
+        <div className="min-h-dvh bg-slate-50">
+            <Navbar />
+
+            <main>
+                <section id={SECTION.home}>
+                    <Hero />
+                </section>
+
+                <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12">
+                    <section id={SECTION.quiz} aria-labelledby="quiz-heading" className="scroll-mt-20">
+                        <h2 id="quiz-heading" className="text-2xl font-bold text-gray-900">
+                            Find the right service
+                        </h2>
+                        {/* TODO: quiz component */}
+                    </section>
+
+                    <section id={SECTION.pricing} aria-labelledby="pricing-heading" className="scroll-mt-20">
+                        <h2 id="pricing-heading" className="mb-6 text-2xl font-bold text-gray-900">
+                            Pricing
+                        </h2>
+                        <PricingGrid />
+                    </section>
+
+                    <section id={SECTION.faqs} aria-labelledby="faqs-heading" className="scroll-mt-20">
+                        <h2 id="faqs-heading" className="text-2xl font-bold text-gray-900">
+                            Frequently asked questions
+                        </h2>
+                        {/* TODO: FAQ content */}
+                    </section>
+
+                    <section id={SECTION.contact} aria-labelledby="contact-heading" className="scroll-mt-20">
+                        <h2 id="contact-heading" className="text-2xl font-bold text-gray-900">
+                            Contact us
+                        </h2>
+                        {/* TODO: contact form or details */}
+                    </section>
+                </div>
+            </main>
         </div>
-    </div>
-    )
+    );
 }

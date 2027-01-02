@@ -2,11 +2,10 @@
  
 | Privilages | Client | Consultant | Admin |
 |---|---|---|---|
-| Personal Info | yes | yes | yes |
-| Personal Files | yes | yes | yes |
-| Connected Clients Info | no | yes | no |
-| Anonymous Client Trends | no | yes | no |
+| Personal Info | yes | Own and assigned clients | All |
+| Personal Files | yes | Own and assigned | Own only |
+| Connected Clients Info | no | Assigned | no |
+| Anonymous Client Trends | no | Assigned | All, without content |
 | Client Activity | no | yes | yes |
-| Questionaire responses | no | yes | no |
-| Server Information | no | no | yes |
-| Detailed Maintence Information | no | no | yes |
+| Questionaire responses | Own | Assigned | no |
+| Server & Maintence Information | no | no | yes |
